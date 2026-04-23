@@ -1,0 +1,75 @@
+{
+  "name": "Article Review Criteria",
+  "description": "Editable workflow and rubric for reviewing article drafts.",
+  "workflow": [
+    "Read the article once without making edits so the evaluator understands the intent and audience.",
+    "Score each rubric dimension on a 0-100 scale using the dimension focus and weight as guidance.",
+    "Identify the strongest parts of the article before listing weaknesses.",
+    "Write concrete revision actions that a human editor can apply immediately.",
+    "Offer a short revised excerpt that demonstrates the recommended direction instead of only describing it."
+  ],
+  "dimensions": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "weight": 0.3,
+      "focus": "Sentence readability, precision, and ease of understanding."
+    },
+    {
+      "id": "structure",
+      "label": "Structure",
+      "weight": 0.25,
+      "focus": "Logical flow, paragraph organization, and narrative progression."
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence",
+      "weight": 0.2,
+      "focus": "Support for claims, examples, and factual grounding."
+    },
+    {
+      "id": "engagement",
+      "label": "Engagement",
+      "weight": 0.15,
+      "focus": "Reader interest, voice, and ability to maintain attention."
+    },
+    {
+      "id": "revision_priority",
+      "label": "Revision Priority",
+      "weight": 0.1,
+      "focus": "How urgently the draft needs intervention in this area."
+    }
+  ],
+  "expected_response": {
+    "summary": "string",
+    "overall_score": "number 0-100",
+    "grade": "string",
+    "scores": [
+      {
+        "id": "string",
+        "label": "string",
+        "weight": "number",
+        "score": "number 0-100",
+        "rationale": "string"
+      }
+    ],
+    "strengths": [
+      "string"
+    ],
+    "findings": [
+      {
+        "title": "string",
+        "detail": "string"
+      }
+    ],
+    "revisions": [
+      {
+        "priority": "high | medium | low",
+        "issue": "string",
+        "action": "string",
+        "impact": "string"
+      }
+    ],
+    "revised_excerpt": "string"
+  }
+}

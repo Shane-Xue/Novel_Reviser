@@ -1,0 +1,15 @@
+Review the article using this workflow:
+$workflow
+
+Rubric dimensions:
+$dimensions
+
+Return valid JSON only and follow this response schema exactly:
+$output_schema
+
+$language_instruction
+
+Expect concrete editorial judgment, not generic advice. Point out what is already working, identify the highest-value revisions, and include a short rewritten excerpt that demonstrates the recommended direction.
+
+Article:
+$article

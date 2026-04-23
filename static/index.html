@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novel Reviser</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Private Community Workspace</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="settings-button" class="secondary-button">Provider Settings</button>
+        <span id="session-user" class="badge"></span>
+        <button type="button" id="logout-button" class="secondary-button">Log Out</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">LLM Article Review Studio</p>
+        <h1>Review drafts with editable criteria and direct visual feedback.</h1>
+        <p class="lede">
+          The rubric and prompt live in separate files, the review flow is LLM-first, and the output is organized
+          for humans instead of raw model text.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="metric">
+          <span>Criteria File</span>
+          <strong>criteria/review_criteria.json</strong>
+        </div>
+        <div class="metric">
+          <span>Prompt File</span>
+          <strong>criteria/review_prompt.txt</strong>
+        </div>
+        <div class="metric">
+          <span>Visuals</span>
+          <strong>Radar, Bars, Priority Sheet</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <form id="review-form" class="panel input-panel">
+        <div class="panel-head">
+          <h2>Article Input</h2>
+          <button type="submit" id="submit-button">Review Draft</button>
+        </div>
+        <label for="article-input">Paste article text</label>
+        <textarea id="article-input" rows="18" placeholder="Paste an article draft here..."></textarea>
+        <div class="status-row">
+          <span id="status-text">Waiting for input.</span>
+        </div>
+      </form>
+
+      <aside class="panel criteria-panel">
+        <div class="panel-head">
+          <h2>Criteria Snapshot</h2>
+        </div>
+        <p id="criteria-description"></p>
+        <div id="workflow-list" class="workflow-list"></div>
+        <div id="dimension-list" class="dimension-list"></div>
+      </aside>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="summary-grid">
+        <article class="panel summary-panel">
+          <div class="panel-head">
+            <h2>Overall Review</h2>
+            <span id="mode-badge" class="badge"></span>
+          </div>
+          <div class="summary-score">
+            <div>
+              <span class="summary-label">Overall Score</span>
+              <strong id="overall-score">0</strong>
+            </div>
+            <div>
+              <span class="summary-label">Grade</span>
+              <strong id="overall-grade">-</strong>
+            </div>
+          </div>
+          <p id="summary-text" class="summary-text"></p>
+          <p id="fallback-note" class="fallback-note hidden"></p>
+          <p id="provider-note" class="score-meta"></p>
+          <div id="strength-list" class="token-list"></div>
+        </article>
+
+        <article class="panel radar-panel">
+          <div class="panel-head">
+            <h2>Score Radar</h2>
+          </div>
+          <svg id="radar-chart" viewBox="0 0 320 320" class="radar-chart" aria-label="Score radar chart"></svg>
+        </article>
+      </div>
+
+      <div class="detail-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Dimension Scores</h2>
+          </div>
+          <div id="score-bars" class="score-bars"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Revision Sheet</h2>
+          </div>
+          <div id="revision-sheet" class="revision-sheet"></div>
+        </article>
+      </div>
+
+      <div class="detail-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Key Findings</h2>
+          </div>
+          <div id="findings-list" class="findings-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Suggested Rewrite</h2>
+          </div>
+          <pre id="rewrite-output" class="rewrite-output"></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="settings-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" id="settings-backdrop"></div>
+    <section class="modal-card">
+      <div class="panel-head">
+        <h2>Provider Settings</h2>
+        <button type="button" id="settings-close" class="secondary-button">Close</button>
+      </div>
+      <form id="settings-form" class="settings-form">
+        <label for="base-url-input">Base URL</label>
+        <input id="base-url-input" class="text-input" placeholder="https://api.openai.com/v1" />
+
+        <label for="model-input">Model Name</label>
+        <input id="model-input" class="text-input" placeholder="gpt-4.1-mini" />
+
+        <label for="api-key-input">API Key</label>
+        <input id="api-key-input" class="text-input" type="password" placeholder="Leave blank to keep the saved key" />
+
+        <div class="settings-actions">
+          <button type="submit" id="settings-save">Save Settings</button>
+        </div>
+        <p id="settings-status" class="score-meta">These settings are stored for your account on the server.</p>
+      </form>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

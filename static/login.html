@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novel Reviser Login</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-layout">
+      <article class="login-copy">
+        <p class="eyebrow">Community Access</p>
+        <h1>Sign in before using the article reviewer.</h1>
+        <p class="lede">
+          This project is gated behind account login so only invited community members can submit drafts and view feedback.
+        </p>
+        <div class="hero-card">
+          <div class="metric">
+            <span>User Store</span>
+            <strong>auth/users.json</strong>
+          </div>
+          <div class="metric">
+            <span>Password Storage</span>
+            <strong>PBKDF2 + salted hashes</strong>
+          </div>
+          <div class="metric">
+            <span>Session Model</span>
+            <strong>HttpOnly cookie</strong>
+          </div>
+        </div>
+      </article>
+
+      <form id="login-form" class="panel login-panel">
+        <div class="panel-head">
+          <h2>Login</h2>
+        </div>
+        <label for="username-input">Username</label>
+        <input id="username-input" class="text-input" autocomplete="username" />
+        <label for="password-input">Password</label>
+        <input id="password-input" class="text-input" type="password" autocomplete="current-password" />
+        <button type="submit" id="login-button">Enter Workspace</button>
+        <p id="login-status" class="score-meta">Use your community credentials.</p>
+      </form>
+    </section>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>

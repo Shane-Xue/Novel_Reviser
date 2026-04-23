@@ -1,0 +1,1 @@
+"""Novel Reviser server package."""
